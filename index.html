@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#d4ecfd" />
+  <title>Aarav — Birthday Invitation</title>
+  <meta name="description" content="You are warmly invited to celebrate Aarav's birthday." />
+
+  <link rel="preload" as="image" href="asset/new%20bg%201.png" />
+  <link rel="preload" as="image" href="asset/family.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="intro-active">
+
+  <!-- Calm sky-blue studio backdrop on wider viewports -->
+  <div class="studio-backdrop" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       0. OPENING VIDEO (starts at 1.0s — instant flame on tap)
+       ===================================================================== -->
+  <section class="intro-overlay" id="introOverlay" aria-label="Opening birthday cake video">
+    <div class="intro-frame">
+      <video id="introVideo" class="intro-video" src="asset/birthday%20cake%20video.mp4#t=0.5" muted playsinline
+        webkit-playsinline preload="auto"></video>
+
+      <audio id="bgMusic" src="asset/bg-music.mp3" preload="auto" loop playsinline></audio>
+
+      <div class="intro-edge-shade" aria-hidden="true"></div>
+
+      <div class="intro-topbar" id="introControls" hidden>
+        <button type="button" class="intro-chip is-unmuted" id="introSoundBtn" aria-label="Mute audio">
+          <svg class="ic-mute" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+          <svg class="ic-sound" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          </svg>
+          <span id="introSoundLabel">Sound</span>
+        </button>
+
+        <button type="button" class="intro-chip" id="introSkipBtn">Skip</button>
+      </div>
+
+      <div class="candle-gate" id="candleGate">
+        <p class="gate-script">Aarav</p>
+
+        <button type="button" class="flame-trigger" id="lightCandleBtn" aria-label="Tap to light the candle">
+          <span class="flame-halo" aria-hidden="true"></span>
+          <span class="flame-medallion" aria-hidden="true">
+            <svg viewBox="0 0 40 48" width="36" height="44" fill="none">
+              <defs>
+                <linearGradient id="fGrad" x1="20" y1="4" x2="20" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="45%" stop-color="#ffe180" />
+                  <stop offset="100%" stop-color="#ec9622" />
+                </linearGradient>
+              </defs>
+              <path class="flame-svg-body" d="M20 4 C26.5 12.5 26 20 20 24 C14 20 13.5 12.5 20 4 Z"
+                fill="url(#fGrad)" />
+              <path d="M20 11 C22.5 15 22.4 18.8 20 20.6 C17.6 18.8 17.5 15 20 11 Z" fill="#fffef6" />
+              <line x1="20" y1="24" x2="20" y2="28" stroke="#996816" stroke-width="1.6" stroke-linecap="round" />
+              <rect x="15.5" y="28" width="9" height="17" rx="3" fill="#ffffff" stroke="#c89e47" stroke-width="1" />
+              <path d="M15.5 34 L24.5 31 M15.5 40 L24.5 37" stroke="#75b7e6" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="flame-label">Tap to Light</span>
+        </button>
+      </div>
+
+      <div class="intro-progress" id="introProgress" hidden aria-hidden="true">
+        <span id="introProgressBar"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle high-DPI golden sparkle & confetti canvas -->
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Living ambient petals & twinkling stardust layer -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- Golden scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       MOBILE-FIRST E-INVITATION FLOW
+       1. Hero (Name + Parents)
+       2. Photo Carousel (5 real photos)
+       3. Age Reveal (ONLY place age appears)
+       4. Scratch Card → Unlocks Countdown (ONLY after scratching!)
+       5. Venue & Map
+       6. Family Photo + Parent Invitation + @vizha_creations Instagram Chip
+       ===================================================================== -->
+  <main class="invite-shell" id="inviteMain">
+
+    <!-- ---------------------------------------------------------------
+         1. HERO COVER (new bg 1.png)
+         --------------------------------------------------------------- -->
+    <section class="screen screen-hero" id="hero" aria-label="Birthday invitation cover">
+      <div class="screen-bg screen-bg--1" aria-hidden="true">
+        <img src="asset/new%20bg%201.png" alt="" decoding="async" />
+      </div>
+      <span class="bg-candle-glow" aria-hidden="true"></span>
+
+      <div class="hero-inner">
+        <svg class="hero-crown hero-in" style="--d:0.06s" viewBox="0 0 88 46" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cGold" x1="0" y1="0" x2="88" y2="46" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f8e8b0" />
+              <stop offset="50%" stop-color="#cc9e42" />
+              <stop offset="100%" stop-color="#f7e2a0" />
+            </linearGradient>
+          </defs>
+          <path d="M12 36 L9 14 L27 25 L44 6 L61 25 L79 14 L76 36 C60 41 28 41 12 36 Z" fill="url(#cGold)"
+            stroke="#fffdf7" stroke-width="1.3" stroke-linejoin="round" />
+          <circle cx="9" cy="12" r="3" fill="#fffdf8" stroke="#cc9e42" stroke-width="0.9" />
+          <circle cx="44" cy="4.5" r="3.6" fill="#fffdf8" stroke="#cc9e42" stroke-width="1" />
+          <circle cx="79" cy="12" r="3" fill="#fffdf8" stroke="#cc9e42" stroke-width="0.9" />
+        </svg>
+
+        <p class="hero-script hero-in" style="--d:0.16s">You're Invited</p>
+
+        <div class="gold-rule hero-in" style="--d:0.26s" aria-hidden="true"><span></span><i></i><span></span></div>
+
+        <h1 class="hero-name hero-in" style="--d:0.36s">AARAV</h1>
+
+        <p class="hero-sub hero-in" style="--d:0.48s">Birthday Celebration</p>
+
+        <div class="parents-card hero-in" style="--d:0.6s">
+          <span class="micro-label">Son Of</span>
+          <div class="parents-row">
+            <div class="parent-col">
+              <span class="parent-role">Father</span>
+              <strong class="parent-name">Arun Kumar</strong>
+            </div>
+            <span class="v-sep" aria-hidden="true"></span>
+            <div class="parent-col">
+              <span class="parent-role">Mother</span>
+              <strong class="parent-name">Priya Arun</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#gallery" class="scroll-cue hero-in" style="--d:0.8s" aria-label="Scroll to photos">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         2. PHOTO CAROUSEL (new bg 2.png) — 5 real photographs of Aarav
+         --------------------------------------------------------------- -->
+    <section class="screen screen-gallery" id="gallery" aria-label="Photo gallery of Aarav">
+      <div class="screen-bg screen-bg--2" aria-hidden="true">
+        <img src="asset/new%20bg%202.png" alt="" decoding="async" />
+      </div>
+      <div class="seam-blend" aria-hidden="true"></div>
+
+      <div class="sec-head reveal">
+        <span class="micro-label">Sweet Memories</span>
+        <h2 class="sec-title">Our Little Prince</h2>
+        <div class="gold-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+      </div>
+
+      <div class="carousel-stage reveal" id="photoCarousel" role="region" aria-roledescription="carousel"
+        aria-label="Photos of Aarav">
+        <div class="carousel-track">
+          <article class="polaroid-slide is-active" data-index="0">
+            <div class="polaroid-img">
+              <img src="asset/boy-image-1.png" alt="Aarav wearing a navy vest and golden crown brooch"
+                style="object-position: 50% 22%;" draggable="false" />
+            </div>
+            <p class="polaroid-caption">Little Prince</p>
+          </article>
+
+          <article class="polaroid-slide" data-index="1">
+            <div class="polaroid-img">
+              <img src="asset/boy-image-2.png" alt="Aarav in blue suspenders with teddy bear and gift box"
+                style="object-position: 50% 24%;" draggable="false" />
+            </div>
+            <p class="polaroid-caption">Pure Joy</p>
+          </article>
+
+          <article class="polaroid-slide" data-index="2">
+            <div class="polaroid-img">
+              <img src="asset/boy-image-3.png" alt="Aarav standing and smiling in a white shirt"
+                style="object-position: 50% 14%;" draggable="false" />
+            </div>
+            <p class="polaroid-caption">Bright Smiles</p>
+          </article>
+
+          <article class="polaroid-slide" data-index="3">
+            <div class="polaroid-img">
+              <img src="asset/boy%20image%204.png" alt="Aarav wearing sunglasses on the steps"
+                style="object-position: 50% 18%;" draggable="false" />
+            </div>
+            <p class="polaroid-caption">Little Star</p>
+          </article>
+
+          <article class="polaroid-slide" data-index="4">
+            <div class="polaroid-img">
+              <img src="asset/boy-image-5.png" alt="Aarav in festive cream and pastel-blue kurta"
+                style="object-position: 50% 18%;" draggable="false" />
+            </div>
+            <p class="polaroid-caption">Festive Spirit</p>
+          </article>
+        </div>
+
+        <button type="button" class="carousel-btn carousel-btn--prev" id="carouselPrev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button type="button" class="carousel-btn carousel-btn--next" id="carouselNext" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="carousel-dots reveal" id="carouselDots" role="tablist" aria-label="Select photo">
+        <button type="button" class="dot is-active" data-slide="0" aria-label="Photo 1"></button>
+        <button type="button" class="dot" data-slide="1" aria-label="Photo 2"></button>
+        <button type="button" class="dot" data-slide="2" aria-label="Photo 3"></button>
+        <button type="button" class="dot" data-slide="3" aria-label="Photo 4"></button>
+        <button type="button" class="dot" data-slide="4" aria-label="Photo 5"></button>
+      </div>
+
+      <p class="gallery-note reveal">Every smile, every giggle, every tiny step — our greatest joy.</p>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         3. AGE REVEAL & SCRATCH CARD → UNLOCKED COUNTDOWN (new bg 3.png)
+         --------------------------------------------------------------- -->
+    <section class="screen screen-surprises" id="age-reveal" aria-label="Age reveal, scratch card, and live countdown">
+      <div class="screen-bg screen-bg--3" aria-hidden="true">
+        <img src="asset/new%20bg%203.png" alt="" decoding="async" />
+      </div>
+      <div class="seam-blend" aria-hidden="true"></div>
+
+      <!-- A. AGE REVEAL (Only place age appears) -->
+      <div class="block reveal" id="ageStage" data-revealed="false">
+        <div class="sec-head sec-head--tight">
+          <span class="micro-label">Big Milestone</span>
+          <h2 class="sec-title">Guess the Age</h2>
+        </div>
+
+        <div class="tapers" aria-hidden="true">
+          <span class="taper"><i class="t-glow"></i><i class="t-flame"></i><i class="t-wax"></i></span>
+          <span class="taper taper--mid"><i class="t-glow"></i><i class="t-flame"></i><i class="t-wax"></i></span>
+          <span class="taper"><i class="t-glow"></i><i class="t-flame"></i><i class="t-wax"></i></span>
+        </div>
+
+        <button type="button" class="age-seal-btn" id="ageRevealBtn" aria-label="Tap to reveal Aarav's age">
+          <span class="age-flip">
+            <span class="age-face age-front">
+              <span class="age-q">?</span>
+              <span class="age-hint">Tap to Reveal</span>
+            </span>
+            <span class="age-face age-back">
+              <span class="age-num">3</span>
+            </span>
+          </span>
+        </button>
+
+        <div class="age-caption" aria-live="polite">
+          <p class="age-script">Turning Three</p>
+        </div>
+      </div>
+
+      <!-- B. SCRATCH CARD (Only place date & time are revealed) -->
+      <div class="block reveal" id="scratchWrapper">
+        <div class="sec-head sec-head--tight">
+          <span class="micro-label">A Little Surprise</span>
+          <h2 class="sec-title">Save the Date</h2>
+          <p class="sec-sub">Scratch the golden foil to reveal the day</p>
+        </div>
+
+        <div class="scratch-shell">
+          <div class="scratch-under" id="scratchRevealContent">
+            <span class="u-day">Monday</span>
+            <strong class="u-date">18 December 2028</strong>
+            <span class="u-time">6:30 PM Onwards (IST)</span>
+          </div>
+
+          <canvas id="scratchCanvas" class="scratch-canvas" role="img"
+            aria-label="Scratch with your finger or mouse to reveal the birthday date and time"></canvas>
+        </div>
+
+        <div class="scratch-bar">
+          <span class="scratch-pct" id="scratchPctText">0% revealed</span>
+          <button type="button" class="chip-action" id="scratchRevealBtn">Reveal</button>
+          <button type="button" class="chip-action" id="scratchResetBtn" hidden>Reset</button>
+        </div>
+
+        <!-- C. LIVE COUNTDOWN — HIDDEN until scratch card is revealed! -->
+        <div class="countdown-reveal" id="countdownSection" aria-hidden="true">
+          <div class="countdown-inner">
+            <div class="gold-rule cd-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+            <span class="micro-label">The Wait Begins</span>
+            <h3 class="cd-heading">Counting Down</h3>
+
+            <div class="cd-grid" role="timer" aria-live="off">
+              <div class="cd-tile">
+                <span class="cd-num" id="cdDays">000</span>
+                <span class="cd-lbl">Days</span>
+              </div>
+              <div class="cd-tile">
+                <span class="cd-num" id="cdHours">00</span>
+                <span class="cd-lbl">Hours</span>
+              </div>
+              <div class="cd-tile">
+                <span class="cd-num" id="cdMinutes">00</span>
+                <span class="cd-lbl">Mins</span>
+              </div>
+              <div class="cd-tile cd-tile--sec">
+                <svg class="sec-ring" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="29" class="sec-ring-bg" />
+                  <circle cx="32" cy="32" r="29" class="sec-ring-fg" id="secRingFg" />
+                </svg>
+                <span class="cd-num" id="cdSeconds">00</span>
+                <span class="cd-lbl">Secs</span>
+              </div>
+            </div>
+
+            <p class="cd-done" id="countdownArrived" hidden>It's Celebration Time!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+         4. VENUE + FAMILY PHOTO + PARENT INVITATION + @vizha_creations (new bg 4.png)
+         --------------------------------------------------------------- -->
+    <section class="screen screen-details" id="details"
+      aria-label="Venue details, family invitation, and creator credit">
+      <div class="screen-bg screen-bg--4" aria-hidden="true">
+        <img src="asset/new%20bg%204.png" alt="" decoding="async" />
+      </div>
+      <div class="seam-blend" aria-hidden="true"></div>
+
+      <!-- Venue Card -->
+      <div class="sec-head reveal">
+        <span class="micro-label">Where We Celebrate</span>
+        <h2 class="sec-title">Join Us</h2>
+        <div class="gold-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+      </div>
+
+      <article class="venue-card">
+        <strong class="venue-name">Sree Sarvah Banquets</strong>
+        <p class="venue-loc">T. Nagar, Chennai, Tamil Nadu</p>
+
+        <div class="mini-map">
+          <iframe class="mini-map-iframe" id="venueMapIframe" title="Map of Sree Sarvah Banquets, Chennai" width="100%"
+            height="100%" frameborder="0" style="position:absolute;top:0;left:0;border:0;width:100%;height:100%;display:block;"
+            allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Sree%20Sarvah%20Banquets,%20T.%20Nagar,%20Chennai,%20Tamil%20Nadu&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+            data-src="https://maps.google.com/maps?q=Sree%20Sarvah%20Banquets,%20T.%20Nagar,%20Chennai,%20Tamil%20Nadu&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+        </div>
+
+        <div class="card-actions">
+          <a href="https://www.google.com/maps/search/?api=1&query=Sree+Sarvah+Banquets+T.+Nagar+Chennai+Tamil+Nadu"
+            target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Get Directions
+          </a>
+          <button type="button" class="btn-outline" id="addToCalendarBtn">Save Date</button>
+        </div>
+      </article>
+
+      <!-- Family Portrait & Parent-Side Invitation -->
+      <article class="family-invite reveal" aria-label="Invitation from Aarav's parents">
+        <div class="family-photo-frame">
+          <img src="asset/family.jpg" alt="Aarav smiling happily with his father Arun Kumar and mother Priya Arun"
+            style="object-position: center 22%;" />
+        </div>
+
+        <div class="family-copy">
+          <span class="micro-label">From Our Hearts</span>
+          <h3 class="family-heading">With Love, We Invite You</h3>
+          <p class="family-message">
+            Nothing would make our day brighter than having you with us to shower
+            Aarav with love, laughter, and blessings.
+          </p>
+          <p class="family-sign">Arun Kumar &amp; Priya Arun</p>
+        </div>
+      </article>
+
+      <!-- Instagram Creator Credit Chip -->
+      <footer class="creator-footer reveal">
+        <a href="https://www.instagram.com/vizha_creations/" target="_blank" rel="noopener noreferrer"
+          class="insta-chip" aria-label="Follow vizha_creations on Instagram">
+          <span class="insta-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </span>
+          <span class="insta-copy">
+            <em>Made with love by</em>
+            <strong>@vizha_creations</strong>
+          </span>
+        </a>
+      </footer>
+    </section>
+
+  </main>
+
+  <button type="button" class="intro-chip floating-music-btn is-unmuted" id="floatingMusicBtn" aria-label="Mute music"
+    hidden>
+    <svg class="ic-mute" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+      <line x1="22" y1="9" x2="16" y2="15" />
+      <line x1="16" y1="9" x2="22" y2="15" />
+    </svg>
+    <svg class="ic-sound" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+    </svg>
+    <span id="floatingMusicLabel">Music</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
